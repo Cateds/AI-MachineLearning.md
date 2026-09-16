@@ -1,0 +1,79 @@
+# 打 tag 时自动构建站点、导出 PDF 并创建 GitHub Release
+name: Build & Release PDF on Tag
+
+on:
+  # 推送任意 tag 时触发，例如 git tag v1.0 && git push --tags
+  push:
+    tags:
+      - '*'
+
+# 创建 Release 需要写权限
+permissions:
+  contents: write
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # 生成 changelog 需要完整历史
+      - name: Get release name
+        id: release_info
+        run: echo "name=$(date +'%Y%m%d')" >> "$GITHUB_OUTPUT"
+      - uses: pnpm/action-setup@v4
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: 'pnpm'
+      - name: Install dependencies
+        run: pnpm install
+      - name: Install system deps & fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnss3 libnspr4 libatk1.0-0t64 libatk-bridge2.0-0t64 \
+            libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 \
+            libgbm1 libpango-1.0-0 libcairo2 libasound2t64 libxshmfence1 \
+            fonts-noto-cjk fonts-noto-cjk-extra fonts-cascadia-code
+          # Inter 字体不在 apt 源里，手动下载
+          mkdir -p ~/.fonts
+          wget -q "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip" -O /tmp/Inter-4.1.zip
+          unzip -qo /tmp/Inter-4.1.zip -d /tmp/Inter-4.1
+          find /tmp/Inter-4.1 -name "Inter*.ttf" ! -path "*/InterDisplay/*" -exec cp {} ~/.fonts/ \;
+          fc-cache -f ~/.fonts
+      - name: Build VitePress site
+        run: pnpm run build
+      - name: Generate PDF
+        run: pnpm run export-pdf --skip-build
+        env:
+          CI: true
+          RELEASE_TAG: ${{ github.ref_name }}
+      - name: Generate changelog
+        id: changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          CURRENT_SHA=$(git rev-list -n 1 "${{ github.ref_name }}")
+          PREV_TAG=$(git describe --tags --abbrev=0 "${CURRENT_SHA}^" 2>/dev/null || true)
+          if [ -z "$PREV_TAG" ]; then
+            LOG=$(git log --pretty=format:"- %s" --no-merges "$CURRENT_SHA")
+          else
+            LOG=$(git log --pretty=format:"- %s" --no-merges "$PREV_TAG..$CURRENT_SHA")
+          fi
+          if [ -z "$LOG" ]; then
+            LOG="- No commit changes found."
+          fi
+          echo "log<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$LOG" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+      - name: Create Release & Upload PDF
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ steps.release_info.outputs.name }}
+          tag_name: ${{ github.ref_name }}
+          body: ${{ steps.changelog.outputs.log }}
+          files: |
+            pdf-output/*.pdf
+            config/.vitepress/dist/llms*.txt
