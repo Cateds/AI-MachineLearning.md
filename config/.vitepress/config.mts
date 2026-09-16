@@ -1,5 +1,15 @@
 import { defineConfig } from 'vitepress'
 
+// 本地搜索的中文分词：默认分词以空格等符号切词，中文句子会被当成一个超长 token，
+// 只有完整输入整句才搜得到。这里用 Intl.Segmenter 按词切分中英文。
+// 注意：该函数会被序列化后在浏览器中执行，必须自包含（不要引用外部变量）。
+const tokenize = (text: string): string[] => {
+  const segmenter = new Intl.Segmenter("zh-CN", { granularity: "word" })
+  return Array.from(segmenter.segment(text), (segment) => segment.segment).filter((segment) =>
+    /[\p{L}\p{N}]/u.test(segment)
+  )
+}
+
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   srcDir: "../lectures",
@@ -57,6 +67,43 @@ export default defineConfig({
         ]
       }
     ],
+
+    // 本地搜索（无需联网 / 无需 Algolia 申请）
+    search: {
+      provider: "local",
+      options: {
+        miniSearch: {
+          options: {
+            tokenize,
+          },
+        },
+        locales: {
+          root: {
+            translations: {
+              button: {
+                buttonText: "搜索",
+                buttonAriaLabel: "搜索文档",
+              },
+              modal: {
+                displayDetails: "显示详细内容",
+                resetButtonTitle: "清空搜索",
+                backButtonTitle: "关闭搜索",
+                noResultsText: "没有找到相关结果",
+                footer: {
+                  selectText: "选择",
+                  selectKeyAriaLabel: "回车键",
+                  navigateText: "切换",
+                  navigateUpKeyAriaLabel: "上箭头",
+                  navigateDownKeyAriaLabel: "下箭头",
+                  closeText: "关闭",
+                  closeKeyAriaLabel: "Esc 键",
+                },
+              },
+            },
+          },
+        },
+      },
+    },
 
     // 右侧大纲配置 - 显示更详细的标题层级
     outline: {
