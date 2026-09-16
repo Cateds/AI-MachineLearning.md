@@ -18,6 +18,11 @@ export default defineConfig({
     math: true,
   },
 
+  // 生成 sitemap.xml，PDF 导出脚本依赖它来枚举页面
+  sitemap: {
+    hostname: "https://cateds.github.io/AI-MachineLearning.md/",
+  },
+
   title: "AI & ML Lecture Notes",
   description: "AI & Machine Learning Lecture Notes At 2025~2026 Fall Semester for UoG UESTC",
 

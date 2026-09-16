@@ -3,6 +3,7 @@
 /node_modules
 /config/.vitepress/cache
 /config/.vitepress/dist
+/pdf-output
 
 # General
 .DS_Store

@@ -7,14 +7,24 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "vitepress dev config",
     "build": "vitepress build config",
-    "preview": "vitepress preview config"
+    "preview": "vitepress preview config",
+    "export-pdf": "tsx utils/export-pdf.ts"
   },
   "keywords": [],
   "author": "Cateds, Yujia Lin",
   "license": "MIT",
   "packageManager": "pnpm@10.26.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "puppeteer"
+    ]
+  },
   "devDependencies": {
+    "@types/node": "^24.13.5",
     "markdown-it-mathjax3": "^4.3.2",
+    "puppeteer": "^25.11.0",
+    "serve-handler": "^6.1.7",
+    "tsx": "^4.23.13",
     "vitepress": "2.0.0-alpha.15"
   },
   "dependencies": {

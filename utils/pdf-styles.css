@@ -1,0 +1,568 @@
+/* PDF 样式：整体对齐本站的 VitePress 默认主题（浅色模式） */
+/* 颜色取自 vitepress/dist/client/theme-default/styles/vars.css */
+
+@page {
+  size: A4;
+}
+
+:root {
+  --pdf-c-bg: #ffffff;
+  --pdf-c-bg-alt: #f6f6f7;
+  --pdf-c-bg-soft: #f6f6f7;
+  --pdf-c-divider: #e2e2e3;
+  --pdf-c-border: #c2c2c4;
+  --pdf-c-text-1: #3c3c43;
+  --pdf-c-text-2: #67676c;
+  --pdf-c-text-3: #929295;
+  --pdf-c-brand-1: #3451b2;
+  --pdf-c-brand-2: #3a5ccc;
+  --pdf-c-brand-soft: rgba(100, 108, 255, 0.14);
+  --pdf-c-gray-soft: rgba(142, 150, 170, 0.14);
+  --pdf-c-important-1: #6f42c1;
+  --pdf-c-important-soft: rgba(159, 122, 234, 0.14);
+  --pdf-c-warning-1: #915930;
+  --pdf-c-warning-soft: rgba(234, 179, 8, 0.14);
+  --pdf-c-danger-1: #b8272c;
+  --pdf-c-danger-soft: rgba(244, 63, 94, 0.14);
+
+  --pdf-font-ui:
+    "Inter", ui-sans-serif, system-ui, "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC",
+    "Microsoft YaHei", sans-serif;
+  --pdf-font-mono:
+    "Cascadia Code", ui-monospace, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono",
+    "Noto Sans Mono CJK SC", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--pdf-c-bg);
+  color: var(--pdf-c-text-1);
+  font-family: var(--pdf-font-ui);
+  font-size: 10pt;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── 封面 ── */
+
+.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(297mm - 4cm);
+  page-break-after: always;
+  text-align: left;
+}
+
+.cover .kicker {
+  margin-bottom: 0.72cm;
+  color: var(--pdf-c-brand-1);
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cover h1 {
+  max-width: 13cm;
+  margin-bottom: 0.22em;
+  color: var(--pdf-c-text-1);
+  font-size: 33pt;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.cover .sub {
+  max-width: 12cm;
+  margin-bottom: 1.15em;
+  color: var(--pdf-c-text-2);
+  font-size: 13pt;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.cover .author,
+.cover .date {
+  color: var(--pdf-c-text-3);
+  font-size: 10pt;
+  font-weight: 500;
+}
+
+.cover .author {
+  margin-bottom: 0.22em;
+}
+
+.cover .license {
+  margin-top: 0.55em;
+  color: var(--pdf-c-text-3);
+  font-size: 9pt;
+  font-weight: 500;
+}
+
+.cover .license a {
+  color: var(--pdf-c-brand-1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cover .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55em;
+  margin-top: 2.2em;
+}
+
+.cover .links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  border: 1px solid var(--pdf-c-border);
+  border-radius: 999px;
+  background: var(--pdf-c-bg);
+  padding: 0.34em 0.85em;
+  color: var(--pdf-c-text-1);
+  font-size: 9pt;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cover .links a svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--pdf-c-brand-1);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+/* ── 目录 ── */
+
+.toc {
+  page-break-after: always;
+  padding-top: 0.25cm;
+}
+
+.toc h2 {
+  margin-bottom: 0.75em;
+  border-bottom: 2px solid var(--pdf-c-brand-1);
+  padding-bottom: 0.3em;
+  color: var(--pdf-c-text-1);
+  font-size: 20pt;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.toc-group {
+  break-inside: avoid;
+  margin-bottom: 0.72em;
+  border: 1px solid var(--pdf-c-divider);
+  border-radius: 10px;
+  background: var(--pdf-c-bg);
+  padding: 0.66em 0.8em;
+}
+
+.toc-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin: 0 0 0.32em;
+  color: var(--pdf-c-text-1);
+  font-size: 12pt;
+  font-weight: 700;
+}
+
+.toc-group h3::before {
+  content: "";
+  width: 0.56em;
+  height: 0.56em;
+  border: 2px solid var(--pdf-c-brand-1);
+  border-radius: 999px;
+}
+
+.toc ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.toc li {
+  border-top: 1px dotted var(--pdf-c-divider);
+  padding: 0.3em 0;
+  color: var(--pdf-c-text-2);
+  font-size: 9.5pt;
+}
+
+.toc li:first-child {
+  border-top: 0;
+}
+
+.toc li a {
+  color: var(--pdf-c-text-1);
+  text-decoration: none;
+}
+
+/* ── 文章 ── */
+
+.article {
+  page-break-before: always;
+}
+
+.part-label {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-bottom: 0.55em;
+  color: var(--pdf-c-brand-1);
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.a-title {
+  margin-bottom: 0.6em;
+  border-bottom: 1px solid var(--pdf-c-divider);
+  padding-bottom: 0.34em;
+  color: var(--pdf-c-text-1);
+  font-size: 20pt;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* ── 正文：两栏排版 ── */
+
+.a-content {
+  column-count: 2;
+  column-fill: auto;
+  column-gap: 1.35cm;
+  column-rule: 1px solid var(--pdf-c-divider);
+  color: var(--pdf-c-text-1);
+  font-size: 10pt;
+  line-height: 1.7;
+  orphans: 3;
+  widows: 3;
+  overflow-wrap: break-word;
+}
+
+.a-content > :first-child {
+  margin-top: 0;
+}
+
+/* ── 标题 ── */
+
+.a-content h1,
+.a-content h2,
+.a-content h3,
+.a-content h4,
+.a-content h5,
+.a-content h6 {
+  break-after: avoid;
+  color: var(--pdf-c-text-1);
+  font-weight: 600;
+}
+
+.a-content h2 {
+  margin: 1.1em 0 0.42em;
+  border-top: 1px solid var(--pdf-c-divider);
+  padding-top: 0.72em;
+  font-size: 14pt;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.a-content h3 {
+  margin: 0.95em 0 0.28em;
+  font-size: 12pt;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.a-content h4 {
+  margin: 0.8em 0 0.22em;
+  font-size: 10.8pt;
+  letter-spacing: -0.01em;
+}
+
+.a-content h5,
+.a-content h6 {
+  margin: 0.7em 0 0.2em;
+  color: var(--pdf-c-text-2);
+  font-size: 10.2pt;
+}
+
+/* ── 段落与行内元素 ── */
+
+.a-content p,
+.a-content summary {
+  margin: 0.42em 0;
+}
+
+.a-content p {
+  text-align: justify;
+}
+
+.a-content a {
+  color: var(--pdf-c-brand-1);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(52, 81, 178, 0.35);
+  text-underline-offset: 0.18em;
+}
+
+.a-content strong {
+  color: var(--pdf-c-text-1);
+  font-weight: 600;
+}
+
+.a-content em {
+  font-style: italic;
+}
+
+.a-content ul,
+.a-content ol {
+  margin: 0.42em 0;
+  padding-inline-start: 1.45em;
+}
+
+.a-content li {
+  margin: 0.16em 0;
+}
+
+.a-content li > ul,
+.a-content li > ol {
+  margin: 0.12em 0;
+}
+
+.a-content hr {
+  height: 1px;
+  margin: 0.9em 0;
+  border: 0;
+  background: var(--pdf-c-divider);
+}
+
+/* ── 代码 ── */
+
+.a-content :not(pre) > code {
+  border-radius: 4px;
+  background: var(--pdf-c-gray-soft);
+  padding: 1px 5px;
+  color: var(--pdf-c-brand-1);
+  font-family: var(--pdf-font-mono);
+  font-size: 8.7pt;
+}
+
+.a-content div[class*="language-"] {
+  break-inside: avoid;
+  margin: 0.6em 0;
+  border-radius: 8px;
+  background: var(--pdf-c-bg-alt);
+  overflow: hidden;
+}
+
+.a-content div[class*="language-"] pre {
+  margin: 0;
+  padding: 0.8em 0.95em;
+  background: transparent;
+  overflow: hidden;
+}
+
+.a-content div[class*="language-"] code {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--pdf-c-text-2);
+  font-family: var(--pdf-font-mono);
+  font-size: 8.2pt;
+  line-height: 1.55;
+}
+
+/* Shiki 双主题取浅色一版 */
+.a-content .shiki,
+.a-content .shiki span {
+  color: var(--shiki-light) !important;
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
+  text-decoration: var(--shiki-light-text-decoration);
+}
+
+/* 复制按钮 / 语言标签不进入 PDF */
+.a-content .copy,
+.a-content .lang,
+.a-content .vp-code-group .tabs {
+  display: none;
+}
+
+/* ── 表格 ── */
+
+.a-content table {
+  break-inside: avoid;
+  width: 100%;
+  max-width: 100%;
+  margin: 0.6em 0;
+  border-collapse: collapse;
+  font-size: 8.8pt;
+  table-layout: auto;
+}
+
+.a-content th,
+.a-content td {
+  border: 1px solid var(--pdf-c-divider);
+  padding: 0.38em 0.55em;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.a-content th {
+  background: var(--pdf-c-bg-soft);
+  color: var(--pdf-c-text-2);
+  font-weight: 600;
+}
+
+.a-content tr:nth-child(2n) td {
+  background: var(--pdf-c-bg-soft);
+}
+
+/* ── 引用块 ── */
+
+.a-content blockquote {
+  break-inside: avoid;
+  margin: 0.6em 0;
+  border-left: 2px solid var(--pdf-c-divider);
+  padding: 0.1em 0 0.1em 0.9em;
+  color: var(--pdf-c-text-2);
+}
+
+.a-content blockquote p {
+  margin: 0.3em 0;
+}
+
+/* ── 自定义容器（::: tip 等） ── */
+
+.a-content .custom-block {
+  break-inside: avoid;
+  margin: 0.62em 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0.55em 0.78em;
+  color: var(--pdf-c-text-2);
+  font-size: 9.4pt;
+}
+
+.a-content .custom-block p {
+  margin: 0.24em 0;
+  line-height: 1.6;
+}
+
+.a-content .custom-block-title {
+  margin-bottom: 0.15em;
+  color: var(--pdf-c-text-1);
+  font-weight: 600;
+}
+
+.a-content .custom-block.info,
+.a-content .custom-block.note {
+  background: var(--pdf-c-gray-soft);
+}
+
+.a-content .custom-block.tip {
+  background: var(--pdf-c-brand-soft);
+}
+
+.a-content .custom-block.important {
+  background: var(--pdf-c-important-soft);
+}
+
+.a-content .custom-block.warning {
+  background: var(--pdf-c-warning-soft);
+}
+
+.a-content .custom-block.danger {
+  background: var(--pdf-c-danger-soft);
+}
+
+/* ── 折叠块 ── */
+
+.a-content details {
+  break-inside: auto;
+  margin: 0.6em 0;
+  border: 1px solid var(--pdf-c-divider);
+  border-radius: 8px;
+  background: var(--pdf-c-bg);
+  overflow: hidden;
+}
+
+.a-content summary {
+  border-bottom: 1px solid var(--pdf-c-divider);
+  background: var(--pdf-c-bg-soft);
+  padding: 0.45em 0.72em;
+  color: var(--pdf-c-text-1);
+  font-weight: 600;
+  list-style: none;
+}
+
+.a-content details > :not(summary) {
+  margin-right: 0.72em;
+  margin-left: 0.72em;
+}
+
+.a-content details > :nth-child(2) {
+  margin-top: 0.5em;
+}
+
+.a-content details > :last-child {
+  margin-bottom: 0.55em;
+}
+
+/* ── 公式（MathJax SVG） ── */
+
+/* 不改 mjx-container 的 display，避免行内公式把行高撑大；
+   只给内部 SVG 限宽，太宽的公式会自动缩小而不是溢出栏外 */
+.a-content mjx-container > svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.a-content mjx-container[display="true"] {
+  break-inside: avoid;
+  margin: 0.7em 0;
+  text-align: center;
+}
+
+.a-content mjx-assistive-mml {
+  display: none !important;
+}
+
+/* ── 图片 ── */
+
+.a-content img {
+  break-inside: avoid;
+  max-width: 100%;
+  height: auto;
+}
+
+.a-content p > img:only-child {
+  display: block;
+  margin: 0.5em auto;
+}
+
+/* ── 脚注 ── */
+
+.a-content .footnotes {
+  break-inside: avoid;
+  margin-top: 1.4em;
+  border-top: 1px solid var(--pdf-c-divider);
+  padding-top: 0.5em;
+  color: var(--pdf-c-text-2);
+  font-size: 8.8pt;
+}
+
+.a-content .header-anchor {
+  display: none;
+}
