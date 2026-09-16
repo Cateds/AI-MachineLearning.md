@@ -6,8 +6,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "vitepress dev config",
-    "build": "vitepress build config",
+    "build": "vitepress build config && pnpm run llms",
     "preview": "vitepress preview config",
+    "llms": "tsx utils/generate-llms.ts",
     "export-pdf": "tsx utils/export-pdf.ts"
   },
   "keywords": [],
